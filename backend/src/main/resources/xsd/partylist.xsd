@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://partysnap.com/xml/partylist"
+           xmlns="http://partysnap.com/xml/partylist"
+           xmlns:p="http://partysnap.com/xml/party"
+           elementFormDefault="qualified">
+           
+    <xs:import namespace="http://partysnap.com/xml/party" schemaLocation="party.xsd"/>
+
+    <xs:element name="parties">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="p:party" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

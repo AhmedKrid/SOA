@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" name="QRCodeService">
+    <documentation>
+        This WSDL is generated at runtime by the JAX-WS runtime. 
+        This file serves as a placeholder or contract if strict design first approach is used.
+    </documentation>
+</definitions>

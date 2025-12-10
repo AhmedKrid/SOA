@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<datasources xmlns="http://www.jboss.org/ironjacamar/schema"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://www.jboss.org/ironjacamar/schema http://docs.jboss.org/ironjacamar/schema/datasources_1_0.xsd">
+    
+    <!-- PartySnap DataSource Configuration - SQL Server -->
+    <datasource jndi-name="java:/PartySnapDS"
+                pool-name="PartySnapDS"
+                enabled="true"
+                use-java-context="true">
+        
+        <!-- SQL Server LocalDB Connection URL -->
+        <!-- Using Windows Authentication (Trusted_Connection) -->
+        <connection-url>jdbc:sqlserver://localhost;instanceName=MSSQLLOCALDB;databaseName=partysnap;integratedSecurity=true;encrypt=true;trustServerCertificate=true</connection-url>
+        
+        <!-- Alternative connection URLs: -->
+        <!-- For SQL Server with SQL Authentication: -->
+        <!-- <connection-url>jdbc:sqlserver://localhost:1433;databaseName=partysnap;encrypt=true;trustServerCertificate=true</connection-url> -->
+        
+        <!-- For Azure SQL Database: -->
+        <!-- <connection-url>jdbc:sqlserver://yourserver.database.windows.net:1433;database=partysnap;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30</connection-url> -->
+        
+        <!-- SQL Server JDBC Driver -->
+        <driver>sqlserver</driver>
+        
+        <!-- Windows Authentication - No credentials needed -->
+        <!-- The integratedSecurity=true in the URL uses your Windows login -->
+        <!-- If using SQL Authentication instead, uncomment below: -->
+        <!--
+        <security>
+            <user-name>sa</user-name>
+            <password>yourpassword</password>
+        </security>
+        -->
+        
+        <!-- Connection Pool Settings -->
+        <pool>
+            <min-pool-size>5</min-pool-size>
+            <max-pool-size>20</max-pool-size>
+            <prefill>true</prefill>
+        </pool>
+        
+        <!-- Validation Settings -->
+        <validation>
+            <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.mssql.MSSQLValidConnectionChecker"/>
+            <background-validation>true</background-validation>
+            <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.mssql.MSSQLExceptionSorter"/>
+        </validation>
+    </datasource>
+</datasources>

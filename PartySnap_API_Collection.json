@@ -1,0 +1,311 @@
+{
+  "info": {
+    "name": "PartySnap API Collection",
+    "description": "Complete API collection for PartySnap backend testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Parties",
+      "item": [
+        {
+          "name": "Create Party",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed's Birthday Party\",\n  \"hostName\": \"Ahmed\",\n  \"eventDate\": \"2025-12-15T20:00:00\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties"]
+            }
+          }
+        },
+        {
+          "name": "Get All Parties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties"]
+            }
+          }
+        },
+        {
+          "name": "Get Party by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Party",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Party Name\",\n  \"hostName\": \"Ahmed\",\n  \"eventDate\": \"2025-12-20T20:00:00\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Party",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guests",
+      "item": [
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"partyId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/guests",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "guests"]
+            }
+          }
+        },
+        {
+          "name": "Get All Guests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/guests",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "guests"]
+            }
+          }
+        },
+        {
+          "name": "Get Guests by Party ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/guests/party/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "guests", "party", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Guest by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/guests/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "guests", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Photos",
+      "item": [
+        {
+          "name": "Upload Photo (Base64)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"partyId\": 1,\n  \"guestId\": 1,\n  \"imageUrl\": \"test_photo.jpg\",\n  \"base64Content\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAABAAEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlbaWmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKAP/2Q==\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/photos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "photos"]
+            }
+          }
+        },
+        {
+          "name": "Get Photos by Party ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/photos/party/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "photos", "party", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP Services",
+      "item": [
+        {
+          "name": "QRCode Service WSDL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/QRCodeService?wsdl",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "QRCodeService"],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Countdown Service WSDL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/CountdownService?wsdl",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "CountdownService"],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Photo Validation Service WSDL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/PhotoValidationService?wsdl",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "PhotoValidationService"],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Server Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080"
+            }
+          }
+        },
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/partysnap/api/parties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["partysnap", "api", "parties"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: partysnap-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: partysnap
+      MYSQL_USER: partysnap_user
+      MYSQL_PASSWORD: partysnap_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ../database/data.sql:/docker-entrypoint-initdb.d/2-data.sql
+    networks:
+      - partysnap-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      timeout: 20s
+      retries: 10
+
+  # WildFly Application Server with Backend
+  wildfly:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: partysnap-backend
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=partysnap
+      - DB_USER=partysnap_user
+      - DB_PASSWORD=partysnap_pass
+      - CEREBRAS_API_KEY=${CEREBRAS_API_KEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - partysnap-network
+    volumes:
+      - wildfly_data:/opt/wildfly/standalone/data
+
+networks:
+  partysnap-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  wildfly_data:
